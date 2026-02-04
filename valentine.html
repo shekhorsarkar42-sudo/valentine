@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine ❤️</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(to bottom, #ffe6f0, #fff);
+        text-align: center;
+        overflow: hidden;
+    }
+
+    h1 {
+        margin-top: 80px;
+        color: #d6336c;
+        font-size: 36px;
+    }
+
+    .buttons button {
+        padding: 12px 30px;
+        margin: 15px;
+        font-size: 18px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        background: #ff4d6d;
+        color: white;
+    }
+
+    .buttons button:hover {
+        background: #e63956;
+    }
+
+    .message {
+        font-size: 22px;
+        color: #c9184a;
+        margin-top: 20px;
+    }
+
+    .gifts button {
+        display: block;
+        margin: 10px auto;
+        padding: 12px 25px;
+        font-size: 18px;
+        border-radius: 20px;
+        border: none;
+        background: #ff758f;
+        color: white;
+        cursor: pointer;
+    }
+
+    .gift-result {
+        font-size: 26px;
+        margin-top: 20px;
+    }
+
+    /* Rose petals */
+    .petal {
+        position: absolute;
+        top: -50px;
+        font-size: 24px;
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh) rotate(360deg);
+        }
+    }
+</style>
+</head>
+<body>
+
+<h1 id="title">Will you be my Valentine? 💖</h1>
+
+<div class="buttons" id="mainButtons">
+    <button onclick="yesClicked()">Yes ❤️</button>
+    <button onclick="noClicked()">No 💔</button>
+</div>
+
+<div class="message" id="message"></div>
+
+<div class="gifts" id="gifts"></div>
+<div class="gift-result" id="giftResult"></div>
+
+<script>
+function noClicked() {
+    document.getElementById("message").innerText =
+        "I don’t accept no as an answer 😌💘";
+}
+
+function yesClicked() {
+    document.getElementById("message").innerText = "Yay! Choose your gift 🎁❤️";
+    document.getElementById("gifts").innerHTML = `
+        <button onclick="gift1()">🎁 Gift 1</button>
+        <button onclick="gift2()">🎁 Gift 2</button>
+        <button onclick="gift3()">🎁 Gift 3</button>
+    `;
+}
+
+function gift1() {
+    document.getElementById("giftResult").innerText =
+        "🍫 Lots of Chocolates just for you! ❤️";
+}
+
+function gift2() {
+    document.getElementById("giftResult").innerText =
+        "🧸 A cute Teddy Bear full of hugs! 💕";
+}
+
+function gift3() {
+    document.getElementById("giftResult").innerText =
+        "🧸🍫🌹 Teddy Bear + Chocolates + Rose Bouquet! 💖✨";
+}
+
+/* Create falling rose petals */
+for (let i = 0; i < 30; i++) {
+    let petal = document.createElement("div");
+    petal.className = "petal";
+    petal.innerText = "🌹";
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = (5 + Math.random() * 5) + "s";
+    document.body.appendChild(petal);
+}
+</script>
+
+</body>
+</html>
